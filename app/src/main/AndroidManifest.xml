@@ -13,8 +13,9 @@
         android:required="false" />
 
     <application
-        android:theme="@android:style/Theme.Material.NoActionBar"
-        android:label="RonecaPlayTV">
+        android:allowBackup="true"
+        android:label="RonecaPlayTV"
+        android:theme="@android:style/Theme.Material.NoActionBar">
 
         <activity
             android:name=".MainActivity"
@@ -28,5 +29,6 @@
             </intent-filter>
 
         </activity>
+
     </application>
 </manifest>
