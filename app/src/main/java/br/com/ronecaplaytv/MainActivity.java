@@ -5,6 +5,7 @@ import android.os.*;
 import android.content.*;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.Typeface;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
