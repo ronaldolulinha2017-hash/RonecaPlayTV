@@ -1,4 +1,3 @@
-
 package br.com.ronecaplaytv;
 
 import android.app.Activity;
@@ -10,7 +9,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
 import android.text.InputType;
-
+import java.net.HttpURLConnection;
 import androidx.media3.common.MediaItem;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
