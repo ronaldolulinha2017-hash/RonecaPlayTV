@@ -105,11 +105,30 @@ public class MainActivity extends Activity {
     }
 
     private void chooseFile() {
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.setType("*/*");
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        startActivityForResult(intent, PICK_FILE);
-    }
+    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+
+    intent.setType("*/*");
+
+    intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+    intent.putExtra(
+        Intent.EXTRA_MIME_TYPES,
+        new String[]{
+            "audio/x-mpegurl",
+            "application/x-mpegURL",
+            "application/vnd.apple.mpegurl",
+            "text/plain",
+            "application/octet-stream"
+        }
+    );
+
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+    startActivityForResult(
+        Intent.createChooser(intent, "Selecione sua lista M3U"),
+        PICK_FILE
+    );
+}
 
     @Override
     protected void onActivityResult(int requestCode,
