@@ -133,24 +133,71 @@ public class MainActivity extends Activity {
     }
 
     private void loadFromUrl(String address) {
-        if (address.isEmpty()) {
-            showMessage("Informe uma URL M3U.");
-            return;
-        }
-
-        new Thread(() -> {
-            try {
-                BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(
-                        new URL(address).openStream(), "UTF-8"
-                    )
-                );
-                parsePlaylist(reader);
-            } catch (Exception e) {
-                showMessage("Não foi possível carregar a lista.");
-            }
-        }).start();
+    if (address.isEmpty()) {
+        showMessage("Informe uma URL M3U.");
+        return;
     }
+
+    new Thread(() -> {
+        HttpURLConnection connection = null;
+
+        try {
+            URL url = new URL(address);
+            connection = (HttpURLConnection) url.openConnection();
+
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(30000);
+            connection.setInstanceFollowRedirects(true);
+
+            connection.setRequestProperty(
+                "User-Agent",
+                "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36"
+            );
+
+            connection.setRequestProperty("Accept", "*/*");
+
+            int status = connection.getResponseCode();
+
+            if (status < 200 || status >= 300) {
+                throw new java.io.IOException(
+                    "Erro HTTP: " + status
+                );
+            }
+
+            BufferedReader reader = new BufferedReader(
+                new InputStreamReader(
+                    connection.getInputStream(), "UTF-8"
+                )
+            );
+
+            parsePlaylist(reader);
+
+        } catch (java.net.MalformedURLException e) {
+            showMessage("URL inválida. Confira o endereço.");
+
+        } catch (java.net.SocketTimeoutException e) {
+            showMessage("Tempo de conexão esgotado.");
+
+        } catch (java.net.UnknownHostException e) {
+            showMessage("Servidor não encontrado.");
+
+        } catch (Exception e) {
+            String erro = e.getMessage();
+
+            if (erro == null) {
+                erro = e.getClass().getSimpleName();
+            }
+
+            showMessage("Falha ao carregar: " + erro);
+
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }).start();
+}
 
     private void parsePlaylist(BufferedReader reader) throws Exception {
         ArrayList<String> newNames = new ArrayList<>();
